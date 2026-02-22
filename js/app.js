@@ -150,7 +150,7 @@ async function startProcessing(file) {
         log(`ERROR: ${error.message}`);
         updateProgress(0, "Error");
         console.error(error);
-        alert("Ocurrió un error: " + error.message);
+        window.showAlert("Ocurrió un error: " + error.message, 'danger');
         // Show upload again
         UI.dropZone.classList.remove('d-none');
     }
@@ -190,3 +190,38 @@ function saveRecord(file, config) {
         .then(d => console.log("Record saved", d))
         .catch(e => console.warn("Failed to save record", e));
 }
+
+// Global Alert Function
+window.showAlert = function(message, type = 'danger') {
+    const placeholder = document.getElementById('alertPlaceholder');
+    if (!placeholder) {
+        console.warn('Alert placeholder not found. Message:', message);
+        alert(message); // Fallback
+        return;
+    }
+
+    // Clear previous alerts
+    placeholder.innerHTML = '';
+
+    const wrapper = document.createElement('div');
+    // Using textContent for message to prevent XSS if message comes from untrusted source
+    // But we need to construct HTML structure.
+
+    wrapper.innerHTML = [
+        `<div class="alert alert-${type} alert-dismissible fade show" role="alert">`,
+        `   <div class="alert-message"></div>`,
+        '   <button type="button" class="btn-close" aria-label="Close"></button>',
+        '</div>'
+    ].join('');
+
+    // Set text content safely
+    wrapper.querySelector('.alert-message').textContent = message;
+
+    // Manual dismiss logic
+    const closeBtn = wrapper.querySelector('.btn-close');
+    closeBtn.addEventListener('click', () => {
+        wrapper.remove();
+    });
+
+    placeholder.append(wrapper);
+};
