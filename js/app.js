@@ -76,6 +76,17 @@ function setupEventListeners() {
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
     UI.fileInput.addEventListener('change', handleFiles, false);
+
+    // Accessibility: Click to upload
+    UI.dropZone.addEventListener('click', () => UI.fileInput.click());
+
+    // Accessibility: Keyboard support (Enter/Space)
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
 }
 
 function handleDrop(e) {
