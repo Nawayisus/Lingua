@@ -76,6 +76,20 @@ function setupEventListeners() {
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
     UI.fileInput.addEventListener('change', handleFiles, false);
+
+    // Make dropZone clickable and accessible
+    UI.dropZone.addEventListener('click', (e) => {
+        if (e.target !== UI.fileInput) {
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
 }
 
 function handleDrop(e) {
