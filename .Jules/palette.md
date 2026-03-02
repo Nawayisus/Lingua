@@ -1,0 +1,3 @@
+## 2024-05-24 - Drop Zone Double Trigger
+**Learning:** Adding click events to a custom drop zone that wraps an actual `<input type="file">` can cause double trigger loops if not careful, as the label/container click propagates and clicks the hidden input, which might bubble.
+**Action:** Always check `e.target !== [hiddenInput]` in the click event listener attached to the custom drop zone to prevent event bubbling and double triggers.
