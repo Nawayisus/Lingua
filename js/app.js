@@ -76,6 +76,22 @@ function setupEventListeners() {
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
     UI.fileInput.addEventListener('change', handleFiles, false);
+
+    // Make drop zone clickable directly
+    UI.dropZone.addEventListener('click', (e) => {
+        // Prevent triggering if they clicked the existing button inside or the hidden input
+        if (e.target !== UI.fileInput && e.target.tagName !== 'BUTTON') {
+            UI.fileInput.click();
+        }
+    });
+
+    // Make drop zone keyboard accessible (Enter/Space)
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
 }
 
 function handleDrop(e) {
