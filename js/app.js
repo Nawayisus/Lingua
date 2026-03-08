@@ -75,7 +75,25 @@ function setupEventListeners() {
     }
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
+
+    // Keyboard and click accessibility for dropZone
+    UI.dropZone.addEventListener('click', handleDropZoneClick, false);
+    UI.dropZone.addEventListener('keydown', handleDropZoneKeyDown, false);
+
     UI.fileInput.addEventListener('change', handleFiles, false);
+}
+
+function handleDropZoneClick(e) {
+    if (e.target !== UI.fileInput && e.target.tagName !== 'BUTTON') {
+        UI.fileInput.click();
+    }
+}
+
+function handleDropZoneKeyDown(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        UI.fileInput.click();
+    }
 }
 
 function handleDrop(e) {
@@ -101,6 +119,7 @@ function log(message) {
 
 function updateProgress(percent, text) {
     UI.progressBar.style.width = `${percent}%`;
+    UI.progressBar.setAttribute('aria-valuenow', percent);
     if (text) UI.statusText.textContent = text;
 }
 
