@@ -1,0 +1,3 @@
+## 2024-05-24 - Custom File Drop Zone Accessibility and Event Bubbling
+**Learning:** Adding `tabindex="0"` and `role="button"` to a custom drop zone isn't enough for full keyboard accessibility; you must explicitly handle `keydown` (Enter/Space) and `click` events to trigger the hidden file input. However, if the drop zone contains an explicit file selection `<button>`, binding a generic `click` to the drop zone causes event bubbling, triggering the input twice and breaking the file selection flow.
+**Action:** Always check `e.target` in custom drop zone click handlers (e.g., `if (e.target !== fileInput && e.target.tagName !== 'BUTTON')`) to ensure clicks on existing interactive elements inside the drop zone do not trigger the parent's generic action.
