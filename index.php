@@ -76,7 +76,7 @@
                     </div>
 
                     <!-- Upload Area -->
-                    <div class="upload-area p-5 text-center border rounded bg-light" id="dropZone">
+                    <div class="upload-area p-5 text-center border rounded bg-light" id="dropZone" tabindex="0" role="button" aria-label="Área para cargar documentos, haz clic o presiona Enter para seleccionar un archivo">
                         <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
                         <h5>Arrastra y suelta tu archivo aquí</h5>
                         <p class="text-muted">PDF, DOCX, JPG, PNG, EPUB</p>
