@@ -1,0 +1,3 @@
+## 2024-05-14 - Custom Drop Zone Accessibility
+**Learning:** Custom file drop zones are often styled to look interactive (e.g., `cursor: pointer`, hover states) but frequently lack the underlying semantic HTML (`tabindex="0"`, `role="button"`) and JavaScript event listeners to make them actually usable via keyboard navigation or clicking outside the explicit "browse" button. This breaks expectations for users relying on keyboards or screen readers.
+**Action:** When creating or encountering a custom file drop zone, ensure it has `tabindex="0"`, `role="button"`, an appropriate `aria-label`, and JavaScript handlers for both `click` (delegated to avoid button loops) and `keydown` (Enter/Space) to trigger the hidden file input.
