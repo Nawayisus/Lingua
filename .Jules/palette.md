@@ -1,0 +1,3 @@
+## 2024-05-18 - Accessible Custom File Drop Zones
+**Learning:** When making custom `<div>` drop zones accessible via keyboard (`tabindex="0"`, `role="button"`), attaching a general `click` listener to trigger a hidden file input can cause an infinite loop or double-triggering if the drop zone also contains an explicit `<button>` or the `<input type="file">` itself.
+**Action:** Always check `e.target` in the click handler to ensure it is not the hidden input or an explicitly nested button (e.g., `e.target !== fileInput && !e.target.closest('button')`) before programmatically clicking the file input. Add `keydown` listeners for 'Enter' and 'Space' to complete keyboard accessibility.

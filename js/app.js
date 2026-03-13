@@ -62,6 +62,20 @@ function setupEventListeners() {
         UI.dropZone.addEventListener(eventName, unhighlight, false);
     });
 
+    // Accessibility & Click handling for dropZone
+    UI.dropZone.addEventListener('click', (e) => {
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
+
     function highlight() {
         UI.dropZone.classList.add('bg-white');
         UI.dropZone.classList.remove('bg-light');
