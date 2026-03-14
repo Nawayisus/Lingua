@@ -1,0 +1,3 @@
+## 2024-05-15 - Dropzone Accessibility and Event Bubbling
+**Learning:** Custom file upload drop zones require `tabindex="0"`, `role="button"`, and explicit `click` and `keydown` (Enter/Space) event listeners in JavaScript to ensure full keyboard and mouse accessibility. Click listeners must check `e.target !== [hiddenInput] && !e.target.closest('button')` to prevent event bubbling and double-trigger loops from explicit nested buttons inside the dropzone.
+**Action:** Always ensure custom dropzones are keyboard focusable and manage nested button click propagation effectively to avoid triggering the file input twice. Also, remember to dynamically update `aria-valuenow` on custom progress bars during progress updates so screen readers announce the percentage.
