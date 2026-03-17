@@ -1,0 +1,3 @@
+## 2024-05-24 - Dropzone Keyboard Accessibility and Event Bubbling
+**Learning:** Making custom dropzones (`div`s) fully accessible requires both `tabindex="0"` and explicit keyboard event listeners (`keydown` for Enter/Space). However, if the dropzone contains native interactive elements (like an upload `<button>`), adding a generic click listener to the parent dropzone causes double-triggering of the hidden file input when the button is clicked due to event bubbling.
+**Action:** Always implement a target check (`e.target !== hiddenInput && !e.target.closest('button')`) within parent container click handlers to prevent interactive child elements from triggering duplicate actions.
