@@ -1,0 +1,3 @@
+## 2024-05-24 - Dropzone Accessibility and Double-Trigger Prevention
+**Learning:** Adding `tabindex="0"` and `role="button"` makes a custom dropzone keyboard-accessible, but adding a general `click` listener to the wrapper can cause infinite loops or double-triggers if it contains an actual `<button>` or the `<input type="file">` itself (due to event bubbling and programmatic clicks).
+**Action:** When making custom containers clickable, explicitly verify the event target. Use `e.target !== UI.fileInput && !e.target.closest('button')` in the container's click listener to prevent triggering the file input when the nested button is clicked. Always bind `keydown` for Space/Enter to mimic native button behavior.
