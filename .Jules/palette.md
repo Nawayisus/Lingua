@@ -1,0 +1,3 @@
+## 2024-05-13 - Nested Interactive Elements in Dropzones
+**Learning:** When making a custom file upload dropzone keyboard accessible (by adding click/keydown listeners), nested interactive elements (like an explicitly placed "Select File" button or the hidden file input itself) can cause event bubbling issues, leading to double-trigger loops or the file dialog opening twice.
+**Action:** Always check `e.target` in the event listener to ignore clicks originating from the nested input (`e.target !== [hiddenInput]`) and any explicitly placed buttons (`!e.target.closest('button')`) before programmatically triggering the file input.
