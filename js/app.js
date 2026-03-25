@@ -75,6 +75,23 @@ function setupEventListeners() {
     }
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
+
+    // Accessibility: Trigger file input on click/enter for the dropzone,
+    // ensuring we don't trigger if the actual file input or nested button was clicked
+    function triggerFileInput(e) {
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    }
+
+    UI.dropZone.addEventListener('click', triggerFileInput, false);
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerFileInput(e);
+        }
+    }, false);
+
     UI.fileInput.addEventListener('change', handleFiles, false);
 }
 
@@ -101,6 +118,7 @@ function log(message) {
 
 function updateProgress(percent, text) {
     UI.progressBar.style.width = `${percent}%`;
+    UI.progressBar.setAttribute('aria-valuenow', percent);
     if (text) UI.statusText.textContent = text;
 }
 
