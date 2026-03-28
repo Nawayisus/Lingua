@@ -76,6 +76,20 @@ function setupEventListeners() {
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
     UI.fileInput.addEventListener('change', handleFiles, false);
+
+    // Keyboard and Accessibility Event Listeners for Drop Zone
+    UI.dropZone.addEventListener('click', (e) => {
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault(); // Prevent page scroll for space
+            UI.fileInput.click();
+        }
+    });
 }
 
 function handleDrop(e) {
