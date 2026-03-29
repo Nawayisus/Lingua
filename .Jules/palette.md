@@ -1,0 +1,3 @@
+## 2024-05-24 - DropZone Accessibility
+**Learning:** Custom file upload drop zones (`#dropZone`) require `tabindex="0"`, `role="button"`, and explicit `click` and `keydown` (Enter/Space) event listeners in JavaScript to ensure full keyboard and mouse accessibility. Click listeners must check `e.target !== [hiddenInput] && !e.target.closest('button')` to prevent event bubbling and double-trigger loops from explicit nested buttons inside the dropzone.
+**Action:** When implementing custom upload areas that serve as visual proxies for a hidden `<input type="file">`, always add keyboard and click listeners on the container while carefully preventing duplicate triggers from inner interactive elements.
