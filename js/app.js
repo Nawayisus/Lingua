@@ -62,6 +62,25 @@ function setupEventListeners() {
         UI.dropZone.addEventListener(eventName, unhighlight, false);
     });
 
+    // Keyboard and click accessibility for custom dropzone
+    UI.dropZone.addEventListener('click', (e) => {
+        // Prevent double trigger if clicking the inner explicit button
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
+
+    // Visual feedback for keyboard focus
+    UI.dropZone.addEventListener('focus', highlight, false);
+    UI.dropZone.addEventListener('blur', unhighlight, false);
+
     function highlight() {
         UI.dropZone.classList.add('bg-white');
         UI.dropZone.classList.remove('bg-light');
