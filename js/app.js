@@ -74,6 +74,24 @@ function setupEventListeners() {
         UI.dropZone.style.borderColor = '#dee2e6';
     }
 
+    // Keyboard and Focus Accessibility
+    UI.dropZone.addEventListener('focus', highlight, false);
+    UI.dropZone.addEventListener('blur', unhighlight, false);
+
+    UI.dropZone.addEventListener('click', (e) => {
+        // Prevent double trigger if clicking the inner button or input directly
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
+
     UI.dropZone.addEventListener('drop', handleDrop, false);
     UI.fileInput.addEventListener('change', handleFiles, false);
 }
@@ -101,6 +119,7 @@ function log(message) {
 
 function updateProgress(percent, text) {
     UI.progressBar.style.width = `${percent}%`;
+    UI.progressBar.setAttribute('aria-valuenow', percent);
     if (text) UI.statusText.textContent = text;
 }
 
