@@ -1,0 +1,3 @@
+## 2024-05-24 - Drop Zone Custom Event Handling
+**Learning:** For custom file upload drop zones, explicitly capturing `click` and `keydown` (Enter/Space) events requires checking `e.target !== [hiddenInput] && !e.target.closest('button')` to prevent double-trigger loops and bubbling issues, specific to nested interactive elements in the UI architecture.
+**Action:** Always implement comprehensive event validation on custom drop zone elements mapping `focus`/`blur` to visual feedback loops and explicitly binding `Enter`/`Space` events to the hidden input to ensure full keyboard and mouse accessibility.
