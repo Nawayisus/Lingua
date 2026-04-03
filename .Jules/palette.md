@@ -1,0 +1,3 @@
+## 2026-04-03 - Drop Zone Accessibility Pattern
+**Learning:** Custom file upload drop zones require specific event handling to be fully accessible while avoiding double-triggers. When an explicit button exists inside the dropzone, click events can bubble and cause a loop or double-trigger if not carefully managed.
+**Action:** When creating custom drop zones (`#dropZone`), always add `tabindex="0"`, `role="button"`, and explicit `click` and `keydown` (Enter/Space) event listeners. Ensure click listeners check `e.target !== [hiddenInput] && !e.target.closest("button")` to prevent bubbling from inner interactive elements. Map `focus` and `blur` to visual highlight functions to provide keyboard feedback.
