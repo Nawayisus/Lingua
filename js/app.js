@@ -75,6 +75,24 @@ function setupEventListeners() {
     }
 
     UI.dropZone.addEventListener('drop', handleDrop, false);
+
+    // Accessibility for drop zone
+    UI.dropZone.addEventListener('click', (e) => {
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    });
+
+    UI.dropZone.addEventListener('focus', highlight);
+    UI.dropZone.addEventListener('blur', unhighlight);
+
     UI.fileInput.addEventListener('change', handleFiles, false);
 }
 
@@ -101,6 +119,7 @@ function log(message) {
 
 function updateProgress(percent, text) {
     UI.progressBar.style.width = `${percent}%`;
+    UI.progressBar.setAttribute('aria-valuenow', percent);
     if (text) UI.statusText.textContent = text;
 }
 
