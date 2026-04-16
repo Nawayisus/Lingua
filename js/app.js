@@ -74,6 +74,23 @@ function setupEventListeners() {
         UI.dropZone.style.borderColor = '#dee2e6';
     }
 
+    // Keyboard and click accessibility for the drop zone
+    UI.dropZone.addEventListener('focus', highlight, false);
+    UI.dropZone.addEventListener('blur', unhighlight, false);
+
+    UI.dropZone.addEventListener('click', (e) => {
+        if (e.target !== UI.fileInput && !e.target.closest('button')) {
+            UI.fileInput.click();
+        }
+    }, false);
+
+    UI.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            UI.fileInput.click();
+        }
+    }, false);
+
     UI.dropZone.addEventListener('drop', handleDrop, false);
     UI.fileInput.addEventListener('change', handleFiles, false);
 }
