@@ -1,0 +1,3 @@
+## 2025-04-16 - Custom Dropzone Accessibility
+**Learning:** Custom file upload dropzones (`div` based) require explicit click and keydown handlers in addition to `tabindex` and `role="button"` for full accessibility. Explicit nested buttons (like "Seleccionar Archivo") inside the dropzone can cause event bubbling loops if the wrapper click listener doesn't explicitly filter out the inner button or file input via `e.target` checks.
+**Action:** When making custom containers interactive, always implement `click` + `keydown` (Enter/Space) and rigorously check `e.target` to prevent double-firing nested native controls.
