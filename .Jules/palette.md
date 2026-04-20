@@ -1,0 +1,3 @@
+## 2024-05-18 - Dropzone Accessibility
+**Learning:** Custom file upload drop zones require `tabindex="0"`, `role="button"`, and explicit `click` and `keydown` (Enter/Space) event listeners to ensure full keyboard and mouse accessibility. Click listeners must prevent event bubbling and double-trigger loops from explicit nested buttons inside the dropzone. Mapping `focus` and `blur` states to visual highlight functions provides crucial keyboard focus feedback.
+**Action:** Always implement comprehensive keyboard interactions and ARIA roles when creating custom interactive elements like drop zones, treating them as full buttons rather than just visually styled `div`s.
