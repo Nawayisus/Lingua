@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Dropzones with Nested Interactive Elements
+**Learning:** When turning a generic `<div>` into an interactive drag-and-drop zone using `tabindex="0"` and click listeners, if the dropzone contains explicit nested interactive elements (like a `<button>` to trigger a file dialog), a naive click listener on the container will bubble and cause double-triggering (opening the file dialog twice).
+**Action:** When implementing custom dropzones, bind explicit `click` and `keydown` (Enter/Space) listeners to the container. In the click handler, strictly check that `e.target !== hiddenInput && !e.target.closest('button')` to prevent double-firing. Always map `focus` and `blur` events to visual highlight styles to provide necessary keyboard focus feedback.
