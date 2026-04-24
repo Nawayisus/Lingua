@@ -1,0 +1,3 @@
+## 2024-05-19 - Custom Dropzone Accessibility
+**Learning:** Custom file upload dropzones (`<div class="upload-area">`) need more than just hover states. They require explicit `tabindex="0"`, `role="button"`, and mapping of `focus`/`blur` events to visual highlight functions so keyboard users can navigate to them. Additionally, adding keyboard trigger support (Enter/Space) needs a click listener that checks `e.target !== hiddenInput && !e.target.closest('button')` to prevent event bubbling/double-trigger loops from explicit nested buttons inside the dropzone.
+**Action:** Always add keyboard interaction and focus states when converting generic `<div>` elements into interactive dropzones.
