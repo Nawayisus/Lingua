@@ -1,0 +1,3 @@
+## 2024-04-26 - Bootstrap Forms & Dynamic Progress Bars Accessibility
+**Learning:** Accessibility compliance in this project requires manually adding `for` attributes to Bootstrap form labels (linking to input IDs) and ensuring progress bars have dynamically updated `aria-valuenow` attributes. Additionally, dynamic status text containers (like `#progressArea`) require the `aria-live='polite'` attribute to ensure they are announced by screen readers.
+**Action:** Always check Bootstrap form labels for the `for` attribute corresponding to input/select IDs. For progress bars updated via JavaScript, make sure the `aria-valuenow` attribute is kept in sync with the visual progress percentage, and wrap dynamic text in `aria-live` regions.
