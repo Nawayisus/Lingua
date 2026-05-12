@@ -1,0 +1,3 @@
+## 2024-05-24 - Form Label Programmatic Association
+**Learning:** Observed an accessibility anti-pattern in this app where standard HTML `<label>` elements rely entirely on physical visual proximity to input fields instead of programmatic association via `for="..."` attributes. This breaks screen-reader context for critical configuration settings (like language selection and translation provider).
+**Action:** Always explicitly connect `<label>` elements to their inputs using `for` attributes matching the target input's `id` to ensure proper accessibility mapping, rather than assuming surrounding DOM context is sufficient.
