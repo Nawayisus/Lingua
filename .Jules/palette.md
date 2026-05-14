@@ -1,0 +1,4 @@
+## 2024-05-17 - Structural Form Associations
+
+**Learning:** Forms in this application frequently relied on visual proximity rather than programmatic structural association for their labels and inputs. While visually apparent to sighted users due to layout, this lack of explicit `for` attributes severely impeded screen reader users. Additionally, progress feedback lacked accessible ARIA attributes preventing real-time tracking for assistive technologies.
+**Action:** Always explicitly connect `<label>` elements to their inputs using `for` attributes matching the input `id`. Furthermore, dynamic state indicators like progress bars must include and dynamically update their corresponding `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes to guarantee complete accessibility across the UX flow.
