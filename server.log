@@ -1,0 +1,20 @@
+[Tue Jun 16 01:23:08 2026] PHP 8.3.6 Development Server (http://127.0.0.1:8080) started
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44614 Accepted
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44614 [200]: GET /
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44614 Closing
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44624 Accepted
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44624 [200]: GET /css/style.css
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44624 Closing
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44636 Accepted
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44636 [200]: GET /js/translator.js
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44636 Closing
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44648 Accepted
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44648 [200]: GET /js/app.js
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44648 Closing
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44664 Accepted
+[Tue Jun 16 01:23:23 2026] Database connection failed: SQLSTATE[HY000] [2002] No such file or directory
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44664 [200]: GET /api/get_providers.php
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44664 Closing
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44680 Accepted
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44680 [200]: GET /null
+[Tue Jun 16 01:23:23 2026] 127.0.0.1:44680 Closing
