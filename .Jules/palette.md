@@ -1,0 +1,3 @@
+## 2026-06-27 - Dynamic Progress Bar Accessibility & Label Associations
+**Learning:** Dynamic state indicators like progress bars must include dynamic ARIA attributes (`aria-valuenow`) that sync with visual progress to guarantee full accessibility. Additionally, proximity isn't enough; forms frequently rely on visual proximity, but explicit `<label>` associations using the `for` attribute are mandatory for screen reader compliance.
+**Action:** When adding or modifying interactive UI components like progress bars or form selects, explicitly verify semantic connections (`for` -> `id`) and dynamic ARIA attributes as part of standard component scaffolding.
