@@ -10,6 +10,7 @@ const UI = {
     targetLang: document.getElementById('targetLang'),
     progressArea: document.getElementById('progressArea'),
     progressBar: document.getElementById('progressBar'),
+    progressText: document.getElementById('progressText'),
     statusText: document.getElementById('statusText'),
     logConsole: document.getElementById('logConsole'),
     resultArea: document.getElementById('resultArea'),
@@ -101,6 +102,8 @@ function log(message) {
 
 function updateProgress(percent, text) {
     UI.progressBar.style.width = `${percent}%`;
+    UI.progressBar.setAttribute('aria-valuenow', percent);
+    if (UI.progressText) UI.progressText.textContent = `${percent}%`;
     if (text) UI.statusText.textContent = text;
 }
 

@@ -89,7 +89,9 @@
                     <div id="progressArea" class="mt-4 d-none">
                         <h6 id="statusText">Procesando...</h6>
                         <div class="progress">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" id="progressBar"></div>
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+                                <span class="visually-hidden" id="progressText">0%</span>
+                            </div>
                         </div>
                         <div class="mt-2 text-muted small" id="logConsole" style="max-height: 100px; overflow-y: auto; font-family: monospace;"></div>
                     </div>
